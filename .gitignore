@@ -1,0 +1,64 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+bin/
+obj/
+__pycache__/
+.pytest_cache/
+.venv/
+coverage/
+*.log
+*.zip
+*.enc
+.DS_Store
+
+# ---- Stronger repository-wide excludes ----
+# Environment and local config (keep template examples tracked)
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.local
+
+# Dependency and package manager caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# Test and coverage artifacts
+.nyc_output/
+coverage-final.json
+*.lcov
+
+# Framework and build caches
+.next/
+.nuxt/
+.svelte-kit/
+.parcel-cache/
+.cache/
+.turbo/
+out/
+tmp/
+temp/
+
+# TypeScript and source maps
+*.tsbuildinfo
+*.map
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+
+.vercel

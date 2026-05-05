@@ -2,6 +2,12 @@ import { NextResponse } from 'next/server';
 
 const MOCK_USERS = [
   {
+    email: 'admin@admin.com',
+    password: 'admin123',
+    user: { id: 0, email: 'admin@admin.com', firstName: 'System', lastName: 'Admin', role: 'administrator' },
+    token: 'hardcoded-admin-token-000'
+  },
+  {
     email: 'marvin.saunders@gmail.com',
     password: 'marvin.saunders@mail.com',
     user: { id: 1, email: 'marvin.saunders@gmail.com', firstName: 'Marvin', lastName: 'Saunders', role: 'administrator' },

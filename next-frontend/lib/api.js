@@ -20,16 +20,23 @@ async function fetchAPI(endpoint, { method = 'GET', body, token } = {}) {
   return res.json();
 }
 
+async function fetchLocal(endpoint, options = {}) {
+  const res = await fetch(endpoint, {
+    method: options.method || 'GET',
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
+  return res.json();
+}
+
 export const api = {
-  // Tutor Search
   searchTutors: (query) => fetchAPI(`/tutors/search?${new URLSearchParams(query)}`),
-  
-  // Dashboard Data
   getDashboard: (token) => fetchAPI('/dashboard', { token }),
-  
-  // Sessions
   getSessions: (token) => fetchAPI('/sessions', { token }),
-  
-  // Ratings
   submitRating: (data, token) => fetchAPI('/ratings', { method: 'POST', body: data, token }),
+
+  aiChat: (messages, subject) => fetchLocal('/api/ai-chat', { method: 'POST', body: { messages, subject } }),
+  generateStudyPlan: (data) => fetchLocal('/api/study-plan', { method: 'POST', body: data }),
+  initiatePayment: (data) => fetchLocal('/api/payfast', { method: 'POST', body: data }),
+  auth: (data) => fetchLocal('/api/auth', { method: 'POST', body: data }),
 };

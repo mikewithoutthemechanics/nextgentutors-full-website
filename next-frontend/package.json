@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@excalidraw/excalidraw": "^0.18.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@supabase/supabase-js": "^2.105.4",

@@ -18,19 +18,23 @@ export default function BookingPage({ params }) {
   const handleBooking = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/checkout', {
+      const res = await fetch('/api/payfast', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tutorId, service: '1hr_session', amount: 475 })
+        body: JSON.stringify({
+          amount: 475,
+          itemName: 'Tutoring Session (1hr)',
+          tutorId,
+          sessionType: '1hr_session',
+        }),
       });
       const data = await res.json();
       if (data.success && data.paymentUrl) {
-        // Redirect to PayFast checkout URL or Dashboard
         window.location.href = data.paymentUrl;
       } else {
-        alert('Checkout failed.');
+        alert('Checkout failed. Please try again.');
       }
-    } catch (error) {
+    } catch {
       alert('Error initiating checkout.');
     }
     setLoading(false);

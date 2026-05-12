@@ -1,9 +1,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Background3D from '@/components/Background3D';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+
+const ProgressCharts = dynamic(() => import('@/components/ProgressCharts'), { ssr: false });
 
 const staggerContainer = {
   animate: { transition: { staggerChildren: 0.1 } }
@@ -137,6 +141,46 @@ export default function StudentDashboard() {
                 ))}
               </div>
             </div>
+          </motion.div>
+
+          {/* Quick Actions */}
+          <motion.div
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginTop: '32px', marginBottom: '32px' }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <Link href="/ar-lab" className="glass" style={{ padding: '20px', textAlign: 'center', display: 'block', textDecoration: 'none', color: 'white', borderRadius: '16px', border: '1px solid rgba(99,102,241,0.2)', transition: 'all 0.3s' }}>
+              <span style={{ fontSize: '2rem', display: 'block', marginBottom: '8px' }}>🔬</span>
+              <strong>AR Subject Lab</strong>
+              <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '4px' }}>Explore 3D models</p>
+            </Link>
+            <Link href="/study-planner" className="glass" style={{ padding: '20px', textAlign: 'center', display: 'block', textDecoration: 'none', color: 'white', borderRadius: '16px', border: '1px solid rgba(34,211,238,0.2)', transition: 'all 0.3s' }}>
+              <span style={{ fontSize: '2rem', display: 'block', marginBottom: '8px' }}>📋</span>
+              <strong>Study Planner</strong>
+              <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '4px' }}>AI-generated plans</p>
+            </Link>
+            <Link href="/video-session" className="glass" style={{ padding: '20px', textAlign: 'center', display: 'block', textDecoration: 'none', color: 'white', borderRadius: '16px', border: '1px solid rgba(168,85,247,0.2)', transition: 'all 0.3s' }}>
+              <span style={{ fontSize: '2rem', display: 'block', marginBottom: '8px' }}>🎥</span>
+              <strong>Video Session</strong>
+              <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '4px' }}>Join live lesson</p>
+            </Link>
+            <Link href="/whiteboard" className="glass" style={{ padding: '20px', textAlign: 'center', display: 'block', textDecoration: 'none', color: 'white', borderRadius: '16px', border: '1px solid rgba(16,185,129,0.2)', transition: 'all 0.3s' }}>
+              <span style={{ fontSize: '2rem', display: 'block', marginBottom: '8px' }}>✏️</span>
+              <strong>Whiteboard</strong>
+              <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '4px' }}>Draw & collaborate</p>
+            </Link>
+          </motion.div>
+
+          {/* Progress Charts */}
+          <motion.div
+            style={{ marginTop: '16px' }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+          >
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '24px' }}>Progress Analytics</h2>
+            <ProgressCharts />
           </motion.div>
         </div>
       </section>

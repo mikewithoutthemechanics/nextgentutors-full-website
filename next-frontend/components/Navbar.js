@@ -1,10 +1,19 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+
+const NAV_ITEMS = [
+  { label: 'Home', href: '/' },
+  { label: 'Tutors', href: '/tutors' },
+  { label: 'AR Lab', href: '/ar-lab' },
+  { label: 'Study Planner', href: '/study-planner' },
+  { label: 'Log in', href: '/login' },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,22 +42,51 @@ export default function Navbar() {
           />
           NextGen<span style={{ color: 'var(--ngt-accent)' }}>Tutors</span>
         </Link>
-        <div className="nav-links" style={{ gap: '40px' }}>
-          {['Home', 'Tutors', 'How it Works', 'Log in'].map((item) => (
-            <Link 
-              key={item}
-              href={item === 'Tutors' ? '/tutors' : item === 'Home' ? '/' : `/#${item.toLowerCase().replace(/ /g, '-')}`} 
-              className="nav-link"
-              style={{ position: 'relative' }}
-            >
-              {item}
+
+        {/* Desktop nav */}
+        <div className="nav-links nav-links--desktop">
+          {NAV_ITEMS.map((item) => (
+            <Link key={item.label} href={item.href} className="nav-link" style={{ position: 'relative' }}>
+              {item.label}
             </Link>
           ))}
           <Link href="/register" className="ngt-btn ngt-btn--solid" style={{ padding: '12px 28px', fontSize: '0.9rem' }}>
             Get Started
           </Link>
         </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className="nav-mobile-toggle"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle navigation"
+        >
+          <span style={{ display: 'block', width: '24px', height: '2px', background: 'white', transition: 'all 0.3s', transform: mobileOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none' }} />
+          <span style={{ display: 'block', width: '24px', height: '2px', background: 'white', transition: 'all 0.3s', opacity: mobileOpen ? 0 : 1, margin: '6px 0' }} />
+          <span style={{ display: 'block', width: '24px', height: '2px', background: 'white', transition: 'all 0.3s', transform: mobileOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none' }} />
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            className="nav-mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+          >
+            {NAV_ITEMS.map((item) => (
+              <Link key={item.label} href={item.href} className="nav-mobile-link" onClick={() => setMobileOpen(false)}>
+                {item.label}
+              </Link>
+            ))}
+            <Link href="/register" className="ngt-btn ngt-btn--solid" style={{ padding: '14px', textAlign: 'center', width: '100%', display: 'block' }} onClick={() => setMobileOpen(false)}>
+              Get Started
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

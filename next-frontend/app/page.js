@@ -251,10 +251,11 @@ export default function Home() {
               <Link href="/login" className="ngt-footer__link">Student Login</Link>
             </div>
             <div>
-              <h5 className="ngt-footer__heading">Subjects</h5>
-              <span className="ngt-footer__link">Mathematics</span>
-              <span className="ngt-footer__link">Physical Sciences</span>
-              <span className="ngt-footer__link">Computer Science</span>
+              <h5 className="ngt-footer__heading">Features</h5>
+              <Link href="/ar-lab" className="ngt-footer__link">AR Subject Lab</Link>
+              <Link href="/study-planner" className="ngt-footer__link">AI Study Planner</Link>
+              <Link href="/video-session" className="ngt-footer__link">Video Sessions</Link>
+              <Link href="/whiteboard" className="ngt-footer__link">Whiteboard</Link>
             </div>
             <div>
               <h5 className="ngt-footer__heading">Company</h5>
@@ -264,7 +265,7 @@ export default function Home() {
             </div>
           </div>
           <div className="ngt-footer__bottom">
-            <p>&copy; 2024 NextGen Tutors. All rights reserved.</p>
+            <p>&copy; 2025 NextGen Tutors. All rights reserved. Powered by open-source technology.</p>
           </div>
         </div>
       </footer>
